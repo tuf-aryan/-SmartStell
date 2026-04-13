@@ -1,0 +1,17 @@
+{
+  "name": "smartsteel-root",
+  "version": "1.0.0",
+  "description": "SmartSteel Lite+ — run both services",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "train": "python3 ml/model.py train",
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npm start",
+    "dev": "npx concurrently \"npm run backend\" \"npm run frontend\"",
+    "build": "cd frontend && npm run build",
+    "setup": "pip3 install -r ml/requirements.txt && npm run install:all && npm run train"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
